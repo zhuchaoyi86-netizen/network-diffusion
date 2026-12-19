@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+__pycache__/
+.env
+api_key*
+*.log
+data/*
+!data/processed/
+data/processed/*
+!data/processed/edges.csv
+results/
+config/
+lab/*.txt
+lab/*.png
+*.docx
