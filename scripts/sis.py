@@ -112,6 +112,7 @@ def sis_run(
     i0: int,
     t_steps: int,
     seed: int,
+    *, initial=None,
 ):
     """执行一次 SIS 仿真。
 
@@ -125,7 +126,14 @@ def sis_run(
         raise ValueError("Require n >= 1, 0 <= i0 <= n and t_steps >= 1")
     rng = np.random.default_rng(seed)
     state = np.zeros(n, dtype=np.int8)
-    state[rng.choice(n, size=i0, replace=False)] = 1
+    if initial is None:
+        initial = rng.choice(n, size=i0, replace=False)
+    else:
+        initial = np.asarray(initial)
+        if (initial.shape != (i0,) or initial.dtype.kind not in "iu"
+                or np.unique(initial).size != i0 or np.any(initial < 0) or np.any(initial >= n)):
+            raise ValueError("Expected i0 distinct node indices in [0, n)")
+    state[initial] = 1
 
     eu, ev = edges[:, 0], edges[:, 1]
     counts = np.zeros(t_steps, dtype=np.int32)

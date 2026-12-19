@@ -4,6 +4,12 @@
 
 在 β = γ = 0.20 时，Stack Overflow 互动网络最大连通分量的末期平均活跃比例为 **41.55%**，同规模、匹配期望平均度的 Erdős–Rényi 随机网络为 **38.46%**，相差 **3.10 个百分点**（按未舍入值计算）。
 
+**起点的影响会持续多久？** 新增的 [实验四](SEEDING.md) 对比三种初始节点选择，完成 1,500 次配对设计下的仿真。β = 0.04 时，选择连接数最高的 40 个节点，100 次中有 3 次扩散消失，随机选择时有 27 次。β = 0.20 时，起点差异主要体现在前期。
+
+![不同起点的扩散结果](reference/seeding/outcomes.png)
+
+## 网络结构对照
+
 ![真实网络与随机网络的活跃比例曲线](reference/comparison.png)
 
 ## 如何解读
@@ -24,10 +30,13 @@ python -m pip install -r requirements.txt
 python -m unittest -v
 python scripts/sis.py --single
 python scripts/sis.py
-for f in reference/*.csv; do diff -u "$f" "results/tables/$(basename "$f")" || exit 1; done
+python -m scripts.seeding
+python -m scripts.verify
 ```
 
-主种子为 20261203。完整实验生成逐次记录、均值曲线和汇总表，参数保存在 `config/sis_params.json`。最后一行无输出表示三份汇总与存档一致。
+主种子为 20261203。完整实验生成逐次记录、均值曲线和汇总表，参数保存在 `config/sis_params.json`。最后一步检查三张原实验汇总表、新实验汇总表及 1,500 行逐次结果。通过时输出五行 OK。数值比较允许极小的浮点误差。
+
+重绘新增图表时运行 `python -m pip install -r requirements-plot.txt` 和 `python -m scripts.plot_seeding`。绘图脚本从存档汇总表读取数据。
 
 ## 独立练习
 
